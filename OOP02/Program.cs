@@ -23,7 +23,25 @@
 
             #endregion
 
+            #region Question 2
 
+            /*
+             * a) Shipment is the parent class
+             * b)ExpressShipment is the child class
+             * c)TrackingCode is inherited by ExpressShipment
+             * 
+             * d)Inheritance is better than duplicating code across multiple classes because
+             * it centralizes shared behavior in a single place, reduces maintenance errors
+             * 
+             * 
+             * 
+             * 
+             * 
+             * 
+             */
+
+
+            #endregion
 
             #endregion
         }
