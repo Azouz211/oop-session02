@@ -11,11 +11,14 @@ namespace OOP02.Classes
 
         public string CenterName { get; set; }
 
+        public Driver AssignedDriver { get; set; }
+
         public int Count => _count;
 
-        public DeliveryCenter(string centerName)
+        public DeliveryCenter(string centerName, Driver assignedDriver = null)
         {
             CenterName = !string.IsNullOrWhiteSpace(centerName) ? centerName : "Default Center";
+            AssignedDriver = assignedDriver;
         }
 
         public Shipment this[int index]
@@ -89,6 +92,11 @@ namespace OOP02.Classes
         {
             Console.WriteLine($"=== Delivery Center: {CenterName} ({_count}/{_shipments.Length}) ===");
 
+            if (AssignedDriver != null)
+            {
+                Console.WriteLine($"Driver        : {AssignedDriver.FullName} (ID: {AssignedDriver.DriverId}, Phone: {AssignedDriver.PhoneNumber})");
+            }
+
             if (_count == 0)
             {
                 Console.WriteLine("No shipments currently stored.");
@@ -97,8 +105,9 @@ namespace OOP02.Classes
 
             for (int i = 0; i < _count; i++)
             {
+                Shipment shipment = _shipments[i];
                 Console.WriteLine($"--- Shipment #{i + 1} ---");
-                _shipments[i].PrintShipment();
+                shipment.PrintShipment();
             }
         }
 

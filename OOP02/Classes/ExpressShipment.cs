@@ -34,5 +34,11 @@ namespace OOP02.Classes
         {
             _extraFee = extraFee >= 0 ? extraFee : 0m;
         }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Extra Fee     : {ExtraFee}");
+        }
     }
 }

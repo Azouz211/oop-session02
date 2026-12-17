@@ -11,5 +11,10 @@ namespace OOP02.Classes
             : base(trackingCode, description, weight, deliveryFee, destination)
         {
         }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+        }
     }
 }

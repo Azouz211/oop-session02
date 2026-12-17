@@ -63,12 +63,13 @@ namespace OOP02.Classes
         public DeliveryAddress Destination { get; set; }
 
         public virtual decimal EstimatedCost => DeliveryFee + (Weight * 5);
+
         public Shipment(string trackingCode)
             : this(trackingCode, "Unknown", 1m, 50m, new DeliveryAddress("Unknown", "Unknown", 1))
         {
         }
 
-        public Shipment(string trackingCode,string description,decimal weight,decimal deliveryFee,DeliveryAddress destination)
+        public Shipment(string trackingCode, string description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
             _trackingCode = !string.IsNullOrWhiteSpace(trackingCode) ? trackingCode : "TRK-DEFAULT";
             _description = !string.IsNullOrWhiteSpace(description) ? description : "Unknown";
@@ -82,7 +83,17 @@ namespace OOP02.Classes
             DeliveryFee = newFee;
         }
 
-        public void PrintShipment()
+        public void UpdateWeight(decimal newWeight)
+        {
+            Weight = newWeight;
+        }
+
+        public void UpdateWeight(decimal newWeight, decimal extraPackingWeight)
+        {
+            Weight = newWeight + extraPackingWeight;
+        }
+
+        public virtual void PrintShipment()
         {
             Console.WriteLine($"Tracking Code : {TrackingCode}");
             Console.WriteLine($"Description   : {Description}");

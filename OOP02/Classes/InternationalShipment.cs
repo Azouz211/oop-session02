@@ -36,13 +36,37 @@ namespace OOP02.Classes
 
         public override decimal EstimatedCost => base.EstimatedCost + CustomsFee;
 
-        public InternationalShipment(string trackingCode,string description,decimal weight,decimal deliveryFee,DeliveryAddress destination,string destinationCountry,decimal customsFee)
-                : base(trackingCode, description, weight, deliveryFee, destination)
+        public InternationalShipment(
+            string trackingCode,
+            string description,
+            decimal weight,
+            decimal deliveryFee,
+            DeliveryAddress destination,
+            string destinationCountry,
+            decimal customsFee)
+            : base(trackingCode, description, weight, deliveryFee, destination)
         {
             _destinationCountry = !string.IsNullOrWhiteSpace(destinationCountry)
                 ? destinationCountry
                 : "Unknown";
             _customsFee = customsFee >= 0 ? customsFee : 0m;
+        }
+
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("=== Standard Customs Report ===");
+            Console.WriteLine($"Tracking Code     : {TrackingCode}");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Weight            : {Weight} kg");
+            Console.WriteLine($"Customs Fee       : {CustomsFee}");
+            Console.WriteLine($"Estimated Cost    : {EstimatedCost}");
+        }
+
+        public override void PrintShipment()
+        {
+            base.PrintShipment();
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
+            Console.WriteLine($"Customs Fee       : {CustomsFee}");
         }
     }
 }
